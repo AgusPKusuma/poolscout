@@ -1,0 +1,59 @@
+{
+ "data": {
+  "id": "solana_3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump",
+  "type": "token",
+  "attributes": {
+   "address": "3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump",
+   "name": "repost",
+   "symbol": "REP",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/lr7chqilh5p8pfxiy6ta38d898dh",
+   "image": {
+    "thumb": "https://assets.geckoterminal.com/tx189l6mgfzrazgeik2her8vbnyk",
+    "small": "https://assets.geckoterminal.com/t33uddchjh7w04wa887luq9f2cuy",
+    "large": "https://assets.geckoterminal.com/lr7chqilh5p8pfxiy6ta38d898dh"
+   },
+   "banner_image_url": null,
+   "coingecko_coin_id": null,
+   "websites": [],
+   "discord_url": null,
+   "farcaster_url": null,
+   "zora_url": null,
+   "telegram_handle": null,
+   "twitter_handle": null,
+   "description": "Get ur repost to increasy the value",
+   "gt_score": 1.038961038961039,
+   "gt_score_details": {
+    "pool": 0.0,
+    "transaction": 0.0,
+    "creation": 0.0,
+    "info": 20.0,
+    "holders": 0.0
+   },
+   "gt_verified": false,
+   "categories": [
+    "Pump Fun"
+   ],
+   "gt_category_ids": [
+    "pump-fun"
+   ],
+   "holders": {
+    "count": null,
+    "distribution_percentage": null,
+    "last_updated": "2026-12-09T15:43:35Z"
+   },
+   "mint_authority": null,
+   "freeze_authority": null,
+   "is_honeypot": "unknown",
+   "is_nsfw": false,
+   "developer_address": "A4epbt7NqvkChxhGc38hHuaZKQUh9ZMG4tRJxgBLgx5Y",
+   "developer_holding_percentage": "0.0",
+   "launchpad_details": {
+    "graduation_percentage": -0.43,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  }
+ }
+}

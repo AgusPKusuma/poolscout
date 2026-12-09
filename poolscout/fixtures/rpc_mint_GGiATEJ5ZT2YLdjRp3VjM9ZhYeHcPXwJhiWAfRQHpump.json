@@ -1,0 +1,51 @@
+{
+ "jsonrpc": "2.0",
+ "result": {
+  "context": {
+   "apiVersion": "4.5.0-rc.1",
+   "slot": 479451640
+  },
+  "value": {
+   "data": {
+    "parsed": {
+     "info": {
+      "decimals": 6,
+      "extensions": [
+       {
+        "extension": "metadataPointer",
+        "state": {
+         "authority": null,
+         "metadataAddress": "GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump"
+        }
+       },
+       {
+        "extension": "tokenMetadata",
+        "state": {
+         "additionalMetadata": [],
+         "mint": "GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump",
+         "name": "SIR DOGE",
+         "symbol": "SIR",
+         "updateAuthority": null,
+         "uri": "https://ipfs.filebase.io/ipfs/bafkreie6pbnyozccezyafqx3nj5ng475m45tyupri2rbpuhasicumg6xea"
+        }
+       }
+      ],
+      "freezeAuthority": null,
+      "isInitialized": true,
+      "mintAuthority": null,
+      "supply": "1000000000000000"
+     },
+     "type": "mint"
+    },
+    "program": "spl-token-2022",
+    "space": 418
+   },
+   "executable": false,
+   "lamports": 2773680,
+   "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "rentEpoch": 18446744073709551615,
+   "space": 418
+  }
+ },
+ "id": 1
+}

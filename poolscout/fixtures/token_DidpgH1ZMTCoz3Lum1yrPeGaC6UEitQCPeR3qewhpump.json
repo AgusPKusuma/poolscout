@@ -1,0 +1,39 @@
+{
+ "data": {
+  "id": "solana_DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump",
+  "type": "token",
+  "attributes": {
+   "address": "DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump",
+   "name": "Blaccoon",
+   "symbol": "COON",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/i1zbpcodjfyvi8fr1ghwru4m5614",
+   "coingecko_coin_id": null,
+   "total_supply": "2000000000000000.0",
+   "normalized_total_supply": "2000000000.0",
+   "price_usd": "0.000001034605372",
+   "fdv_usd": "2069.2107434426",
+   "total_reserve_in_usd": "824.5970163976369461304295214",
+   "volume_usd": {
+    "h24": "23.7593169253"
+   },
+   "market_cap_usd": null,
+   "launchpad_details": {
+    "graduation_percentage": -0.49,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "top_pools": {
+    "data": [
+     {
+      "id": "solana_BfvH4vxXEA5s3xvwjN6eL1Vstsa3HWL88ooNEQuBeGF2",
+      "type": "pool"
+     }
+    ]
+   }
+  }
+ }
+}

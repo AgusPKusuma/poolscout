@@ -1,0 +1,39 @@
+{
+ "data": {
+  "id": "solana_FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump",
+  "type": "token",
+  "attributes": {
+   "address": "FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump",
+   "name": "JEWPITER",
+   "symbol": "jew",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/g5tnlt9gvt4wrofn0n3a5ylf2rvz",
+   "coingecko_coin_id": null,
+   "total_supply": "2000000000000000.0",
+   "normalized_total_supply": "2000000000.0",
+   "price_usd": "0.0000047581621",
+   "fdv_usd": "9516.3242004888",
+   "total_reserve_in_usd": null,
+   "volume_usd": {
+    "h24": null
+   },
+   "market_cap_usd": null,
+   "launchpad_details": {
+    "graduation_percentage": 0.05,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "top_pools": {
+    "data": [
+     {
+      "id": "solana_4YdiPeYptKQ3tDTJi7QjMMygSZz2y16kFVgSAj5ovjq8",
+      "type": "pool"
+     }
+    ]
+   }
+  }
+ }
+}

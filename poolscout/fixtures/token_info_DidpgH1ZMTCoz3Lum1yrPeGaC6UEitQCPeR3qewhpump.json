@@ -1,0 +1,59 @@
+{
+ "data": {
+  "id": "solana_DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump",
+  "type": "token",
+  "attributes": {
+   "address": "DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump",
+   "name": "Blaccoon",
+   "symbol": "COON",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/i1zbpcodjfyvi8fr1ghwru4m5614",
+   "image": {
+    "thumb": "https://assets.geckoterminal.com/v3w33wjjhfvadanovakcupzbn1g2",
+    "small": "https://assets.geckoterminal.com/rnwucx9wb5kdrvc1n6ilh29igt4m",
+    "large": "https://assets.geckoterminal.com/i1zbpcodjfyvi8fr1ghwru4m5614"
+   },
+   "banner_image_url": null,
+   "coingecko_coin_id": null,
+   "websites": [],
+   "discord_url": null,
+   "farcaster_url": null,
+   "zora_url": null,
+   "telegram_handle": null,
+   "twitter_handle": null,
+   "description": "Ansem meets Fred the raccoon ",
+   "gt_score": 19.74025974025974,
+   "gt_score_details": {
+    "pool": 28.571,
+    "transaction": 0.0,
+    "creation": 0.0,
+    "info": 20.0,
+    "holders": 31.25
+   },
+   "gt_verified": false,
+   "categories": [
+    "Pump Fun"
+   ],
+   "gt_category_ids": [
+    "pump-fun"
+   ],
+   "holders": {
+    "count": null,
+    "distribution_percentage": null,
+    "last_updated": "2026-12-09T15:43:12Z"
+   },
+   "mint_authority": "no",
+   "freeze_authority": "no",
+   "is_honeypot": "unknown",
+   "is_nsfw": true,
+   "developer_address": "8D1JxDj6bHaKsDUnw2tbeumRwiBDoMpSG4NVF8Mfq1WZ",
+   "developer_holding_percentage": "0.0",
+   "launchpad_details": {
+    "graduation_percentage": -0.49,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "data": {
+  "id": "solana_FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump",
+  "type": "token",
+  "attributes": {
+   "address": "FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump",
+   "name": "JEWPITER",
+   "symbol": "jew",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/g5tnlt9gvt4wrofn0n3a5ylf2rvz",
+   "image": {
+    "thumb": "https://assets.geckoterminal.com/3fhh0c9ikvr31ii2k9dgmgl9jxpn",
+    "small": "https://assets.geckoterminal.com/lor3z7szkxpkopd6kflzlxb32tcx",
+    "large": "https://assets.geckoterminal.com/g5tnlt9gvt4wrofn0n3a5ylf2rvz"
+   },
+   "banner_image_url": null,
+   "coingecko_coin_id": null,
+   "websites": [],
+   "discord_url": null,
+   "farcaster_url": null,
+   "zora_url": null,
+   "telegram_handle": null,
+   "twitter_handle": null,
+   "description": "Get paid ",
+   "gt_score": 1.038961038961039,
+   "gt_score_details": {
+    "pool": 0.0,
+    "transaction": 0.0,
+    "creation": 0.0,
+    "info": 20.0,
+    "holders": 0.0
+   },
+   "gt_verified": false,
+   "categories": [
+    "Pump Fun"
+   ],
+   "gt_category_ids": [
+    "pump-fun"
+   ],
+   "holders": {
+    "count": null,
+    "distribution_percentage": null,
+    "last_updated": "2026-12-09T15:45:41Z"
+   },
+   "mint_authority": null,
+   "freeze_authority": null,
+   "is_honeypot": "unknown",
+   "is_nsfw": false,
+   "developer_address": "91HAEvbWRHDjgYraP3mNCwHMuRqHgvRM2twqBpBC89QY",
+   "developer_holding_percentage": "0.11",
+   "launchpad_details": {
+    "graduation_percentage": 0.05,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "data": {
+  "id": "solana_GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump",
+  "type": "token",
+  "attributes": {
+   "address": "GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump",
+   "name": "SIR DOGE",
+   "symbol": "SIR",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/ula2oynv33xke9uut8s7ohvo531c",
+   "coingecko_coin_id": null,
+   "total_supply": "1000000000000000.0",
+   "normalized_total_supply": "1000000000.0",
+   "price_usd": "0.000005203330005",
+   "fdv_usd": "5203.3300045716",
+   "total_reserve_in_usd": null,
+   "volume_usd": {
+    "h24": null
+   },
+   "market_cap_usd": null,
+   "launchpad_details": {
+    "graduation_percentage": 56.69,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "top_pools": {
+    "data": [
+     {
+      "id": "solana_G1Yv2Mm2TQzUns4XFKxXp6JknKsjEHWaw9CpjQMNcse9",
+      "type": "pool"
+     }
+    ]
+   }
+  }
+ }
+}

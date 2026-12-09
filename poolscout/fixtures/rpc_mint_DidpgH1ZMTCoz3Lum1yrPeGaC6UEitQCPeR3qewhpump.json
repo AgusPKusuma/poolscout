@@ -1,0 +1,51 @@
+{
+ "jsonrpc": "2.0",
+ "result": {
+  "context": {
+   "apiVersion": "4.5.0-rc.1",
+   "slot": 479451663
+  },
+  "value": {
+   "data": {
+    "parsed": {
+     "info": {
+      "decimals": 6,
+      "extensions": [
+       {
+        "extension": "metadataPointer",
+        "state": {
+         "authority": null,
+         "metadataAddress": "DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump"
+        }
+       },
+       {
+        "extension": "tokenMetadata",
+        "state": {
+         "additionalMetadata": [],
+         "mint": "DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump",
+         "name": "Blaccoon",
+         "symbol": "COON",
+         "updateAuthority": null,
+         "uri": "https://ipfs.io/ipfs/QmRSg8aEZ1zk4fWT6c7FVSmKrHrVbUrTuYWiFTWdVngt3h"
+        }
+       }
+      ],
+      "freezeAuthority": null,
+      "isInitialized": true,
+      "mintAuthority": null,
+      "supply": "2000000000000000"
+     },
+     "type": "mint"
+    },
+    "program": "spl-token-2022",
+    "space": 397
+   },
+   "executable": false,
+   "lamports": 2667000,
+   "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "rentEpoch": 18446744073709551615,
+   "space": 397
+  }
+ },
+ "id": 1
+}

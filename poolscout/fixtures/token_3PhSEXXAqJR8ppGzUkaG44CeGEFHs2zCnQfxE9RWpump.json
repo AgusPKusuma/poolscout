@@ -1,0 +1,39 @@
+{
+ "data": {
+  "id": "solana_3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump",
+  "type": "token",
+  "attributes": {
+   "address": "3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump",
+   "name": "repost",
+   "symbol": "REP",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/lr7chqilh5p8pfxiy6ta38d898dh",
+   "coingecko_coin_id": null,
+   "total_supply": "2000000000000000.0",
+   "normalized_total_supply": "2000000000.0",
+   "price_usd": "0.0000003811498067",
+   "fdv_usd": "762.2996134721",
+   "total_reserve_in_usd": null,
+   "volume_usd": {
+    "h24": null
+   },
+   "market_cap_usd": null,
+   "launchpad_details": {
+    "graduation_percentage": -0.43,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "top_pools": {
+    "data": [
+     {
+      "id": "solana_8Qno9rWwNHsKXUjML1pRke1FYEiP1VZxu9rQpv5rqnED",
+      "type": "pool"
+     }
+    ]
+   }
+  }
+ }
+}

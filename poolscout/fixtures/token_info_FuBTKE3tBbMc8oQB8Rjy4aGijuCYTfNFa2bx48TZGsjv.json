@@ -1,0 +1,61 @@
+{
+ "data": {
+  "id": "solana_FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv",
+  "type": "token",
+  "attributes": {
+   "address": "FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv",
+   "name": "REAL LINK ISRAELI COIN \"PROFIT\"",
+   "symbol": "profit",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/mo5ip8yyvpzc5wuykxfh7k218n2c",
+   "image": {
+    "thumb": "https://assets.geckoterminal.com/e7k6yqx9epwq0gg91ylrxq4mlgif",
+    "small": "https://assets.geckoterminal.com/d6dn2xnogtbyg1c4qfgv4wch6y5v",
+    "large": "https://assets.geckoterminal.com/mo5ip8yyvpzc5wuykxfh7k218n2c"
+   },
+   "banner_image_url": null,
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://axiom.trade/token/3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh?chain=sol&chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol"
+   ],
+   "discord_url": null,
+   "farcaster_url": null,
+   "zora_url": null,
+   "telegram_handle": null,
+   "twitter_handle": "i/status/2130685661091189232",
+   "description": null,
+   "gt_score": 3.116883116883117,
+   "gt_score_details": {
+    "pool": 0.0,
+    "transaction": 0.0,
+    "creation": 0.0,
+    "info": 60.0,
+    "holders": 0.0
+   },
+   "gt_verified": false,
+   "categories": [
+    "Pump Fun"
+   ],
+   "gt_category_ids": [
+    "pump-fun"
+   ],
+   "holders": {
+    "count": null,
+    "distribution_percentage": null,
+    "last_updated": "2026-12-09T15:43:26Z"
+   },
+   "mint_authority": null,
+   "freeze_authority": null,
+   "is_honeypot": "unknown",
+   "is_nsfw": false,
+   "developer_address": "8NRvKP4nJQ2QaCef8va6usyRoFWrisTUcbEiaNhE1phN",
+   "developer_holding_percentage": "0.0",
+   "launchpad_details": {
+    "graduation_percentage": 0.0,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  }
+ }
+}

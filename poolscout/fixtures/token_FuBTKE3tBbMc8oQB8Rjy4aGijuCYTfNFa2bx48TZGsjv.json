@@ -1,0 +1,39 @@
+{
+ "data": {
+  "id": "solana_FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv",
+  "type": "token",
+  "attributes": {
+   "address": "FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv",
+   "name": "REAL LINK ISRAELI COIN \"PROFIT\"",
+   "symbol": "profit",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/mo5ip8yyvpzc5wuykxfh7k218n2c",
+   "coingecko_coin_id": null,
+   "total_supply": "1000000000000000.0",
+   "normalized_total_supply": "1000000000.0",
+   "price_usd": "0.000003176086779",
+   "fdv_usd": "3176.08677918",
+   "total_reserve_in_usd": "2518.95378991773228127006893304",
+   "volume_usd": {
+    "h24": "240.8404292789"
+   },
+   "market_cap_usd": null,
+   "launchpad_details": {
+    "graduation_percentage": 0.0,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "top_pools": {
+    "data": [
+     {
+      "id": "solana_DVspPG1DNzTXZixT4dv5u7N45f8AB9Ke1UX5Bq3pCaBh",
+      "type": "pool"
+     }
+    ]
+   }
+  }
+ }
+}

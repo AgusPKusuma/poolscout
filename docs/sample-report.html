@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolScout — Solana New-Pool Due-Diligence Brief</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f6f7f9;color:#14181d}
+header{background:#0b3d2e;color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:26px}
+header p{margin:2px 0;opacity:.9;font-size:14px}.wrap{max-width:960px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.card h2{margin:0 0 4px;font-size:20px}.meta{color:#5b6572;font-size:13px;margin-bottom:10px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff}
+.SCOUT{background:#1a9e54}.WATCH{background:#d99a00}.AVOID{background:#d43a2f}
+.score{float:right;font-size:22px;font-weight:700;color:#0b3d2e}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{color:#5b6572;font-weight:600}.st{font-weight:700;white-space:nowrap}
+.st-pass{color:#1a9e54}.st-flag{color:#b97e00}.st-fail{color:#d43a2f}.st-unavailable{color:#8a94a0}
+.memo{font-size:14.5px;line-height:1.55}.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#5b6572;word-break:break-all}
+footer{color:#5b6572;font-size:13px;text-align:center;padding:24px 12px 36px}
+.note{background:#fff7e0;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px;font-size:13.5px}
+</style></head><body>
+<header><h1>🔭 PoolScout</h1>
+<p>Solana new-pool due-diligence agent — every figure traceable to its source.</p>
+<p>Mode: <strong>demo</strong> · Generated 2026-12-09 15:44 UTC</p>
+</header>
+<div class="wrap">
+<div class="note">⚠️ Demo mode: figures come from recorded CoinGecko/GeckoTerminal API and Solana RPC responses captured 2026-12-09 (see poolscout/fixtures/README.md). Run --mode live for current data.</div>
+<section class="card">
+<span class="score">81/100</span>
+<h2>乖巧宝宝/SOL <span class="badge WATCH">WATCH</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">乖巧宝宝/SOL — verdict WATCH (score 81/100). Liquidity $12.8k, 24h volume $14.3k, 160 buys / 49 sells, 151 unique traders, pool age 2m. Watch-outs: Liquidity: $12.8k (flag); Pool age: 2m (flag); Volume (24h): $14.3k (flag). Passing: Buy/sell balance (24h), Unique traders (24h), FDV / liquidity, Mint authority (Solana), Freeze authority (Solana). Mint: AbC85BnAwc8GTV1duVyCfFdN497VqSfnpa7LJb4xtMtL · Pool: 5KkkaMyVLwKWyCwbVBrDetPnit4SScRgv1YBonynj2cG</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-flag">FLAG</td><td>$12.8k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>160 buys / 49 sells (ratio 3.27)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-pass">PASS</td><td>151</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-flag">FLAG</td><td>$14.3k</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>7.9× (FDV $101.7k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>holder distribution not yet published for this token (needs CoinGecko /info data or Analyst+ /top_holders)</td><td>recorded GeckoTerminal /networks/solana/tokens/{address} + /tokens/{address}/info (fixtures)</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>supply is fixed; no one can mint more</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>holder accounts cannot be frozen by an authority</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+</table>
+<p class="addr">Mint: AbC85BnAwc8GTV1duVyCfFdN497VqSfnpa7LJb4xtMtL<br>Pool: 5KkkaMyVLwKWyCwbVBrDetPnit4SScRgv1YBonynj2cG</p>
+</section>
+<section class="card">
+<span class="score">56/100</span>
+<h2>jew/USDC <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">jew/USDC — verdict AVOID (score 56/100). Liquidity $3.8k, 24h volume $8.98, 1 buys / 0 sells, 1 unique traders, pool age 1m. Watch-outs: Liquidity: $3.8k (fail); Pool age: 1m (flag); Unique traders (24h): 1 (fail); Volume (24h): $8.98 (fail). Passing: Buy/sell balance (24h), FDV / liquidity, Mint authority (Solana), Freeze authority (Solana). Mint: FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump · Pool: 4YdiPeYptKQ3tDTJi7QjMMygSZz2y16kFVgSAj5ovjq8</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$3.8k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$8.98</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>2.5× (FDV $9.5k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>holder distribution not yet published for this token (needs CoinGecko /info data or Analyst+ /top_holders)</td><td>recorded GeckoTerminal /networks/solana/tokens/{address} + /tokens/{address}/info (fixtures)</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>supply is fixed; no one can mint more</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>holder accounts cannot be frozen by an authority</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+</table>
+<p class="addr">Mint: FsnHH9NaadyvdGkLpjRztucUBjibt7XXvWyXZ3ovpump<br>Pool: 4YdiPeYptKQ3tDTJi7QjMMygSZz2y16kFVgSAj5ovjq8</p>
+</section>
+<section class="card">
+<span class="score">56/100</span>
+<h2>SIR/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">SIR/SOL — verdict AVOID (score 56/100). Liquidity $3.2k, 24h volume $1.4k, 10 buys / 2 sells, 10 unique traders, pool age 2m. Watch-outs: Liquidity: $3.2k (fail); Pool age: 2m (flag); Unique traders (24h): 10 (fail); Volume (24h): $1.4k (fail). Passing: Buy/sell balance (24h), FDV / liquidity, Mint authority (Solana), Freeze authority (Solana). Mint: GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump · Pool: G1Yv2Mm2TQzUns4XFKxXp6JknKsjEHWaw9CpjQMNcse9</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$3.2k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>10 buys / 2 sells (ratio 5.00)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>10</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.6× (FDV $5.2k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>holder distribution not yet published for this token (needs CoinGecko /info data or Analyst+ /top_holders)</td><td>recorded GeckoTerminal /networks/solana/tokens/{address} + /tokens/{address}/info (fixtures)</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>supply is fixed; no one can mint more</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>holder accounts cannot be frozen by an authority</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+</table>
+<p class="addr">Mint: GGiATEJ5ZT2YLdjRp3VjM9ZhYeHcPXwJhiWAfRQHpump<br>Pool: G1Yv2Mm2TQzUns4XFKxXp6JknKsjEHWaw9CpjQMNcse9</p>
+</section>
+<section class="card">
+<span class="score">56/100</span>
+<h2>REP/USDC <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">REP/USDC — verdict AVOID (score 56/100). Liquidity $6.5k, 24h volume $106.72, 23 buys / 17 sells, 5 unique traders, pool age 2m. Watch-outs: Liquidity: $6.5k (fail); Pool age: 2m (flag); Unique traders (24h): 5 (fail); Volume (24h): $106.72 (fail). Passing: Buy/sell balance (24h), FDV / liquidity, Mint authority (Solana), Freeze authority (Solana). Mint: 3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump · Pool: 8Qno9rWwNHsKXUjML1pRke1FYEiP1VZxu9rQpv5rqnED</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$6.5k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>23 buys / 17 sells (ratio 1.35)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>5</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$106.72</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>0.1× (FDV $762.30)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>holder distribution not yet published for this token (needs CoinGecko /info data or Analyst+ /top_holders)</td><td>recorded GeckoTerminal /networks/solana/tokens/{address} + /tokens/{address}/info (fixtures)</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>supply is fixed; no one can mint more</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>holder accounts cannot be frozen by an authority</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+</table>
+<p class="addr">Mint: 3PhSEXXAqJR8ppGzUkaG44CeGEFHs2zCnQfxE9RWpump<br>Pool: 8Qno9rWwNHsKXUjML1pRke1FYEiP1VZxu9rQpv5rqnED</p>
+</section>
+<section class="card">
+<span class="score">56/100</span>
+<h2>profit/PUMP <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">profit/PUMP — verdict AVOID (score 56/100). Liquidity $2.5k, 24h volume $240.84, 2 buys / 1 sells, 2 unique traders, pool age 2m. Watch-outs: Liquidity: $2.5k (fail); Pool age: 2m (flag); Unique traders (24h): 2 (fail); Volume (24h): $240.84 (fail). Passing: Buy/sell balance (24h), FDV / liquidity, Mint authority (Solana), Freeze authority (Solana). Mint: FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv · Pool: DVspPG1DNzTXZixT4dv5u7N45f8AB9Ke1UX5Bq3pCaBh</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$2.5k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>2 buys / 1 sells (ratio 2.00)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>2</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$240.84</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.3× (FDV $3.2k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>holder distribution not yet published for this token (needs CoinGecko /info data or Analyst+ /top_holders)</td><td>recorded GeckoTerminal /networks/solana/tokens/{address} + /tokens/{address}/info (fixtures)</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>supply is fixed; no one can mint more</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-pass">PASS</td><td>revoked (null)</td><td>holder accounts cannot be frozen by an authority</td><td>recorded Solana RPC getAccountInfo response (fixtures)</td></tr>
+</table>
+<p class="addr">Mint: FuBTKE3tBbMc8oQB8Rjy4aGijuCYTfNFa2bx48TZGsjv<br>Pool: DVspPG1DNzTXZixT4dv5u7N45f8AB9Ke1UX5Bq3pCaBh</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>®️/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">®️/SOL — verdict AVOID (score 42/100). Liquidity $1.2k, 24h volume $1.24, 1 buys / 0 sells, 1 unique traders, pool age 1m. Watch-outs: Liquidity: $1.2k (fail); Pool age: 1m (flag); Unique traders (24h): 1 (fail); Volume (24h): $1.24 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: HkrdEvXgi5ZSfJKGGPDRLWhbvME9DBXd8UzhEvRQpump · Pool: CiQk196U8k52McUcUTuE5qwJvm6L254igH1C52qpiW2t</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.2k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$1.24</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>3.0× (FDV $3.5k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: HkrdEvXgi5ZSfJKGGPDRLWhbvME9DBXd8UzhEvRQpump<br>Pool: CiQk196U8k52McUcUTuE5qwJvm6L254igH1C52qpiW2t</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>MAYHEM G/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">MAYHEM G/SOL — verdict AVOID (score 42/100). Liquidity $1.6k, 24h volume $0.65, 1 buys / 0 sells, 1 unique traders, pool age 1m. Watch-outs: Liquidity: $1.6k (fail); Pool age: 1m (flag); Unique traders (24h): 1 (fail); Volume (24h): $0.65 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: GTfChddCTiHTmbeSsWornxGevU4ym4HdVKRMZJ8kpump · Pool: Bx3pVZzyiyYudNrH5dwyZ2zWxLokmTkQRXURZz2XNqz1</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.6k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$0.65</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>2.1× (FDV $3.5k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: GTfChddCTiHTmbeSsWornxGevU4ym4HdVKRMZJ8kpump<br>Pool: Bx3pVZzyiyYudNrH5dwyZ2zWxLokmTkQRXURZz2XNqz1</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>Quanticular/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">Quanticular/SOL — verdict AVOID (score 42/100). Liquidity $1.5k, 24h volume $140.08, 2 buys / 2 sells, 3 unique traders, pool age 1m. Watch-outs: Liquidity: $1.5k (fail); Pool age: 1m (flag); Unique traders (24h): 3 (fail); Volume (24h): $140.08 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: 4mghMDYeLWfdJwYQMhGpAVQhihC6GisfhnhTNGnwVeBE · Pool: CPVu11ixS2VoHJuTjPGpyn6KutheaC8Rd1mDtBhfKuhp</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.5k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>2 buys / 2 sells (ratio 1.00)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>3</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$140.08</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.4× (FDV $2.0k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: 4mghMDYeLWfdJwYQMhGpAVQhihC6GisfhnhTNGnwVeBE<br>Pool: CPVu11ixS2VoHJuTjPGpyn6KutheaC8Rd1mDtBhfKuhp</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>beer/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">beer/SOL — verdict AVOID (score 42/100). Liquidity $1.2k, 24h volume $182.06, 12 buys / 11 sells, 5 unique traders, pool age 1m. Watch-outs: Liquidity: $1.2k (fail); Pool age: 1m (flag); Unique traders (24h): 5 (fail); Volume (24h): $182.06 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: FsMCLsLYQ4ciJNUY3KV3eKQDgeAsz98eBcASdXbppump · Pool: 344dZq8GGQK9sF4YrDSbJaj8a8rss7LCK4ec8LnusZT8</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.2k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>12 buys / 11 sells (ratio 1.09)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>5</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$182.06</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.2× (FDV $1.4k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: FsMCLsLYQ4ciJNUY3KV3eKQDgeAsz98eBcASdXbppump<br>Pool: 344dZq8GGQK9sF4YrDSbJaj8a8rss7LCK4ec8LnusZT8</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>SATINU/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">SATINU/SOL — verdict AVOID (score 42/100). Liquidity $1.5k, 24h volume $26.33, 5 buys / 2 sells, 2 unique traders, pool age 1m. Watch-outs: Liquidity: $1.5k (fail); Pool age: 1m (flag); Unique traders (24h): 2 (fail); Volume (24h): $26.33 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: BY5BDbnN8nPCRVTHBuP8uDXq1tc2v9kcpGN9oCBEpump · Pool: Er9EzVF9UQRBHj9chDhiGwNNF5cRVS71HXTVmF9JY4eb</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.5k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>5 buys / 2 sells (ratio 2.50)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>2</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$26.33</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>4.6× (FDV $7.0k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: BY5BDbnN8nPCRVTHBuP8uDXq1tc2v9kcpGN9oCBEpump<br>Pool: Er9EzVF9UQRBHj9chDhiGwNNF5cRVS71HXTVmF9JY4eb</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>exe1/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">exe1/SOL — verdict AVOID (score 42/100). Liquidity $797.07, 24h volume $49.50, 18 buys / 13 sells, 4 unique traders, pool age 1m. Watch-outs: Liquidity: $797.07 (fail); Pool age: 1m (flag); Unique traders (24h): 4 (fail); Volume (24h): $49.50 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: JBMJnQYQiGtPGdwTjEd1wbGcQZ6HTV4FxBZAYRkFpump · Pool: 9axhyDkiRTmqWJWm74AgJ7DR2ejYBcrqfyPq9ZnKcbPY</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$797.07</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>18 buys / 13 sells (ratio 1.38)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>4</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$49.50</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>6.1× (FDV $4.9k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: JBMJnQYQiGtPGdwTjEd1wbGcQZ6HTV4FxBZAYRkFpump<br>Pool: 9axhyDkiRTmqWJWm74AgJ7DR2ejYBcrqfyPq9ZnKcbPY</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>profit/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">profit/SOL — verdict AVOID (score 42/100). Liquidity $1.4k, 24h volume $0.00, 1 buys / 0 sells, 1 unique traders, pool age 1m. Watch-outs: Liquidity: $1.4k (fail); Pool age: 1m (flag); Unique traders (24h): 1 (fail); Volume (24h): $0.00 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: AAdfEtkVb4nRyeF4a2Wdy9AUwk7BD8NSTiuZBGU26Aqv · Pool: 6SggdjUE8AzxUse3GSEHh16MrGSds3cBWAA6yum2AfeH</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$0.00</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.3× (FDV $1.8k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: AAdfEtkVb4nRyeF4a2Wdy9AUwk7BD8NSTiuZBGU26Aqv<br>Pool: 6SggdjUE8AzxUse3GSEHh16MrGSds3cBWAA6yum2AfeH</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>tf vs aj/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">tf vs aj/SOL — verdict AVOID (score 42/100). Liquidity $1.4k, 24h volume $1.24, 1 buys / 0 sells, 1 unique traders, pool age 2m. Watch-outs: Liquidity: $1.4k (fail); Pool age: 2m (flag); Unique traders (24h): 1 (fail); Volume (24h): $1.24 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: GnyxzkqxgsFYJXfDTMsmvsM8ZTz93KvGgpxm9Epdpump · Pool: CT2CxSpkt35ZyuxFLxHDWmoZvxfjMthf7aEZcW3maLBo</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$1.24</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.3× (FDV $1.8k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: GnyxzkqxgsFYJXfDTMsmvsM8ZTz93KvGgpxm9Epdpump<br>Pool: CT2CxSpkt35ZyuxFLxHDWmoZvxfjMthf7aEZcW3maLBo</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>HANS/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">HANS/SOL — verdict AVOID (score 42/100). Liquidity $1.4k, 24h volume $9.21, 2 buys / 0 sells, 1 unique traders, pool age 2m. Watch-outs: Liquidity: $1.4k (fail); Pool age: 2m (flag); Unique traders (24h): 1 (fail); Volume (24h): $9.21 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: AdVRnMBKeo8qJNmb8oZitjCv7p47fE9ry8JxMDL5pump · Pool: GyKnrDWC2emMGYWjhwFAtvziej4db8wEJPrCaYuB3vc2</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>2 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$9.21</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>2.5× (FDV $3.5k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: AdVRnMBKeo8qJNmb8oZitjCv7p47fE9ry8JxMDL5pump<br>Pool: GyKnrDWC2emMGYWjhwFAtvziej4db8wEJPrCaYuB3vc2</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>profit/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">profit/SOL — verdict AVOID (score 42/100). Liquidity $1.4k, 24h volume $0.00, 1 buys / 0 sells, 1 unique traders, pool age 2m. Watch-outs: Liquidity: $1.4k (fail); Pool age: 2m (flag); Unique traders (24h): 1 (fail); Volume (24h): $0.00 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: Aw7qiSmSM6GtXL6q5wmgRy5iTF78bUw8jeZjajmfw5FV · Pool: 5VhwPxF8bKzrKztcYUEF5ZTaCgTj4GBdUXNnbfwUdWJJ</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>1 buys / 0 sells (no sells yet)</td><td>buys exist and there is no sell pressure to measure against</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$0.00</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.3× (FDV $1.8k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: Aw7qiSmSM6GtXL6q5wmgRy5iTF78bUw8jeZjajmfw5FV<br>Pool: 5VhwPxF8bKzrKztcYUEF5ZTaCgTj4GBdUXNnbfwUdWJJ</p>
+</section>
+<section class="card">
+<span class="score">42/100</span>
+<h2>song/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">song/SOL — verdict AVOID (score 42/100). Liquidity $1.0k, 24h volume $89.63, 13 buys / 11 sells, 5 unique traders, pool age 2m. Watch-outs: Liquidity: $1.0k (fail); Pool age: 2m (flag); Unique traders (24h): 5 (fail); Volume (24h): $89.63 (fail). Passing: Buy/sell balance (24h), FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: 5C1uhZMMux4iyAWUQ5nStamwWcvpXKggt2M9RyxWpump · Pool: 4bmqcxZUfQnGeitGkZqWkyECPkE5gXARNqkx3nGdsrdF</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.0k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-pass">PASS</td><td>13 buys / 11 sells (ratio 1.18)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>5</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$89.63</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>2.5× (FDV $2.6k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: 5C1uhZMMux4iyAWUQ5nStamwWcvpXKggt2M9RyxWpump<br>Pool: 4bmqcxZUfQnGeitGkZqWkyECPkE5gXARNqkx3nGdsrdF</p>
+</section>
+<section class="card">
+<span class="score">33/100</span>
+<h2>MON/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">MON/SOL — verdict AVOID (score 33/100). Liquidity $1.8k, 24h volume $41.90, 2 buys / 3 sells, 2 unique traders, pool age 1m. Watch-outs: Liquidity: $1.8k (fail); Pool age: 1m (flag); Buy/sell balance (24h): 2 buys / 3 sells (ratio 0.67) (flag); Unique traders (24h): 2 (fail); Volume (24h): $41.90 (fail). Passing: FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: 2uTZabupnWUCRKSWTDJN2AY3kwgBSPGuRFR1CtrCpump · Pool: 9HrvD7x6EPxsCZ9DNqg8Tu5KGdvGuaMGexFbGAqumGNd</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.8k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-flag">FLAG</td><td>2 buys / 3 sells (ratio 0.67)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>2</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$41.90</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.9× (FDV $3.5k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: 2uTZabupnWUCRKSWTDJN2AY3kwgBSPGuRFR1CtrCpump<br>Pool: 9HrvD7x6EPxsCZ9DNqg8Tu5KGdvGuaMGexFbGAqumGNd</p>
+</section>
+<section class="card">
+<span class="score">33/100</span>
+<h2>beer/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">beer/SOL — verdict AVOID (score 33/100). Liquidity $1.3k, 24h volume $86.15, 13 buys / 24 sells, 5 unique traders, pool age 2m. Watch-outs: Liquidity: $1.3k (fail); Pool age: 2m (flag); Buy/sell balance (24h): 13 buys / 24 sells (ratio 0.54) (flag); Unique traders (24h): 5 (fail); Volume (24h): $86.15 (fail). Passing: FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: 9CfURgpBAUozijyFV47nrp9dKnpCorkbW4292GGTpump · Pool: GutjZavuN2pV6un7nNyiJGwNyaz7j2kqpqJ66MoVmboL</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.3k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-flag">FLAG</td><td>13 buys / 24 sells (ratio 0.54)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>5</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$86.15</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>2.5× (FDV $3.4k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: 9CfURgpBAUozijyFV47nrp9dKnpCorkbW4292GGTpump<br>Pool: GutjZavuN2pV6un7nNyiJGwNyaz7j2kqpqJ66MoVmboL</p>
+</section>
+<section class="card">
+<span class="score">33/100</span>
+<h2>COON/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">COON/SOL — verdict AVOID (score 33/100). Liquidity $1.1k, 24h volume $23.76, 2 buys / 4 sells, 2 unique traders, pool age 2m. Watch-outs: Liquidity: $1.1k (fail); Pool age: 2m (flag); Buy/sell balance (24h): 2 buys / 4 sells (ratio 0.50) (flag); Unique traders (24h): 2 (fail); Volume (24h): $23.76 (fail). Passing: FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump · Pool: BfvH4vxXEA5s3xvwjN6eL1Vstsa3HWL88ooNEQuBeGF2</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.1k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>2m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-flag">FLAG</td><td>2 buys / 4 sells (ratio 0.50)</td><td>pass ≥ 0.8, flag ≥ 0.4, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>2</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$23.76</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.9× (FDV $2.1k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: DidpgH1ZMTCoz3Lum1yrPeGaC6UEitQCPeR3qewhpump<br>Pool: BfvH4vxXEA5s3xvwjN6eL1Vstsa3HWL88ooNEQuBeGF2</p>
+</section>
+<section class="card">
+<span class="score">25/100</span>
+<h2>[invalid]/SOL <span class="badge AVOID">AVOID</span></h2>
+<div class="meta">Pool created 2026-12-09 15:42 UTC · Liquidity and trading data by CoinGecko</div>
+<p class="memo">[invalid]/SOL — verdict AVOID (score 25/100). Liquidity $1.4k, 24h volume $0.63, 0 buys / 1 sells, 1 unique traders, pool age 1m. Watch-outs: Liquidity: $1.4k (fail); Pool age: 1m (flag); Buy/sell balance (24h): 0 buys / 1 sells (fail); Unique traders (24h): 1 (fail); Volume (24h): $0.63 (fail). Passing: FDV / liquidity. Pool-level screen only — run with a higher --limit for the Solana mint-authority and holder-concentration checks. Mint: BBC9urgRY5HicAuPZjb1SdnzxqRKFuX1KLiuN7Fxpump · Pool: 7fvn2aKG7vvDJ7Wpn1usmgatrLZmteBC1tiDxiEystia</p>
+<table><tr><th>Rule</th><th>Result</th><th>Figure</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Liquidity</td><td class="st st-fail">FAIL</td><td>$1.4k</td><td>pass ≥ $50.0k, flag ≥ $10.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Pool age</td><td class="st st-flag">FLAG</td><td>1m</td><td>younger than 1h — almost no trading history yet</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Buy/sell balance (24h)</td><td class="st st-fail">FAIL</td><td>0 buys / 1 sells</td><td>no buy pressure at all in 24h</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Unique traders (24h)</td><td class="st st-fail">FAIL</td><td>1</td><td>pass ≥ 100, flag ≥ 25, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Volume (24h)</td><td class="st st-fail">FAIL</td><td>$0.63</td><td>pass ≥ $50.0k, flag ≥ $5.0k, fail below</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>FDV / liquidity</td><td class="st st-pass">PASS</td><td>1.3× (FDV $1.8k)</td><td>pass ≤ 20×, flag ≤ 50×, fail above</td><td>CoinGecko GET /onchain/networks/solana/new_pools</td></tr>
+<tr><td>Holder concentration (top 10)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>CoinGecko token /info</td></tr>
+<tr><td>Mint authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+<tr><td>Freeze authority (Solana)</td><td class="st st-unavailable">UNAVAILABLE</td><td>n/a</td><td>deep check not run for this pool (outside --limit)</td><td>Solana RPC getAccountInfo</td></tr>
+</table>
+<p class="addr">Mint: BBC9urgRY5HicAuPZjb1SdnzxqRKFuX1KLiuN7Fxpump<br>Pool: 7fvn2aKG7vvDJ7Wpn1usmgatrLZmteBC1tiDxiEystia</p>
+</section>
+</div>
+<footer>Data provided by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>. Solana mint/freeze authority verified directly on-chain via the public Solana mainnet RPC. Not financial advice — a screening aid only.</footer>
+</body></html>
