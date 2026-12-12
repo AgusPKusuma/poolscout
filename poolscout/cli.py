@@ -38,6 +38,14 @@ def main(argv: list[str] | None = None) -> int:
 
     load_env_file()
 
+    # Windows consoles default to a legacy code page (cp1252) that cannot
+    # print some token names; force UTF-8 output with replacement fallback.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
     if args.mode == "demo":
         source = FixtureSource()
         now = source.reference_now

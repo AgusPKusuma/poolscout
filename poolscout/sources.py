@@ -207,14 +207,14 @@ class FixtureSource:
 
     def __init__(self, fixtures_dir: Path = FIXTURES_DIR):
         self.dir = Path(fixtures_dir)
-        meta = json.loads((self.dir / "fixtures_meta.json").read_text())
+        meta = json.loads((self.dir / "fixtures_meta.json").read_text(encoding="utf-8"))
         self.reference_now = _parse_ts(meta.get("captured_at")) or datetime.now(timezone.utc)
 
     def _load(self, name: str) -> Optional[dict]:
         path = self.dir / name
         if not path.exists():
             return None
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
 
     def get_new_pools(self) -> list[PoolData]:
         payload = self._load("new_pools.json") or {}
@@ -260,7 +260,7 @@ def load_env_file(path: str = ".env") -> None:
     p = Path(path)
     if not p.exists():
         return
-    for line in p.read_text().splitlines():
+    for line in p.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
