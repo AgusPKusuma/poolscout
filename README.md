@@ -27,7 +27,7 @@ invents a number.
 ## Quick start (judges: runs end-to-end in under a minute)
 
 ```bash
-git clone <this-repo> && cd long-tail-scout
+git clone https://github.com/AgusPKusuma/poolscout.git && cd poolscout
 pip install -r requirements.txt
 
 # 1) Offline demo — bundled recorded API responses, no key needed
