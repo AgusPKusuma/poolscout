@@ -173,3 +173,65 @@ def test_parse_pools_handles_missing_numbers():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+# --- Honeypot, holder gate, sanitisation ------------------------------------
+
+def test_honeypot_true_is_hard_fail_and_avoid():
+    info = TokenInfo(address="MintAddr111", top10_share_pct=10.0,
+                     is_honeypot=True)
+    rep = screen_pool(make_pool(), token_info=info, mint=clean_mint(),
+                      now=NOW, deep_checked=True)
+    r = rule(rep, "Honeypot")
+    assert r.status == "fail" and r.hard is True
+    assert rep.verdict == "AVOID"
+
+
+def test_honeypot_unknown_is_unavailable_not_pass():
+    info = TokenInfo(address="MintAddr111", top10_share_pct=10.0,
+                     is_honeypot=None)
+    rep = screen_pool(make_pool(), token_info=info, mint=clean_mint(),
+                      now=NOW, deep_checked=True)
+    assert rule(rep, "Honeypot").status == "unavailable"
+
+
+def test_unavailable_holder_data_caps_verdict_at_watch():
+    info = TokenInfo(address="MintAddr111", top10_share_pct=None,
+                     is_honeypot=False)
+    rep = screen_pool(make_pool(), token_info=info, mint=clean_mint(),
+                      now=NOW, deep_checked=True)
+    assert rule(rep, "Holder concentration").status == "unavailable"
+    assert rep.verdict == "WATCH"
+
+
+def test_flag_holder_data_still_allows_scout():
+    info = TokenInfo(address="MintAddr111", top10_share_pct=50.0,
+                     is_honeypot=False)
+    rep = screen_pool(make_pool(), token_info=info, mint=clean_mint(),
+                      now=NOW, deep_checked=True)
+    assert rule(rep, "Holder concentration").status == "flag"
+    assert rep.verdict == "SCOUT"
+
+
+def test_symbol_sanitised_in_parse_terminal_and_markdown():
+    from poolscout.report import markdown_report, terminal_brief
+    evil = "\x1b[31mEVIL\n# PWNED *x*"
+    payload = {"data": [{"id": "solana_X", "type": "pool",
+                         "attributes": {"address": "X", "name": evil + " / SOL"},
+                         "relationships": {
+                             "base_token": {"data": {"id": "solana_X"}},
+                             "quote_token": {"data": {"id": "solana_Y"}}}}],
+               "included": [
+                   {"id": "solana_X", "type": "token",
+                    "attributes": {"address": "X", "symbol": evil}},
+                   {"id": "solana_Y", "type": "token",
+                    "attributes": {"address": "Y", "symbol": "SOL"}}]}
+    pool = parse_pools(payload)[0]
+    assert "\x1b" not in pool.base_token_symbol
+    assert "\n" not in pool.base_token_symbol
+    rep = screen_pool(pool, now=NOW)
+    term = terminal_brief([rep], "demo", NOW)
+    md = markdown_report([rep], "demo", NOW)
+    assert "\x1b" not in term and "\x1b" not in md
+    assert "\\*x\\*" in md  # markdown metacharacters escaped in the report
+    assert "\n# PWNED" not in md
