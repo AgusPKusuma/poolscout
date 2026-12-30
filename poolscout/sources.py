@@ -27,7 +27,7 @@ from typing import Optional
 
 import requests
 
-from .models import MintAuthority, PoolData, TokenInfo
+from .models import MintAuthority, PoolData, TokenInfo, clean_text
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
@@ -46,6 +46,19 @@ def _i(value) -> Optional[int]:
         return int(value) if value is not None else None
     except (TypeError, ValueError):
         return None
+
+
+def _honeypot(value) -> Optional[bool]:
+    """Normalise the API's is_honeypot field ('unknown' stays unknown)."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        v = value.strip().lower()
+        if v in ("true", "yes", "1"):
+            return True
+        if v in ("false", "no", "0"):
+            return False
+    return None
 
 
 def _parse_ts(value) -> Optional[datetime]:
@@ -85,11 +98,11 @@ def parse_pools(payload: dict) -> list[PoolData]:
         pools.append(
             PoolData(
                 pool_address=attrs.get("address") or item.get("id", ""),
-                pool_name=attrs.get("name") or "?",
+                pool_name=clean_text(attrs.get("name")) or "?",
                 base_token_address=base_attrs.get("address")
                 or base_id.replace("solana_", ""),
-                base_token_symbol=base_attrs.get("symbol") or "?",
-                quote_token_symbol=quote_symbol or "?",
+                base_token_symbol=clean_text(base_attrs.get("symbol")) or "?",
+                quote_token_symbol=clean_text(quote_symbol) or "?",
                 created_at=_parse_ts(attrs.get("pool_created_at")),
                 reserve_usd=_f(attrs.get("reserve_in_usd")),
                 fdv_usd=_f(attrs.get("fdv_usd")),
@@ -176,8 +189,9 @@ class CoinGeckoSource:
         dist = holders.get("distribution_percentage") or {}
         info = TokenInfo(
             address=mint,
-            name=attrs.get("name"),
-            symbol=attrs.get("symbol"),
+            name=clean_text(attrs.get("name")),
+            symbol=clean_text(attrs.get("symbol")),
+            is_honeypot=_honeypot(attrs.get("is_honeypot")),
             total_supply=_f(attrs.get("total_supply")),
             fdv_usd=None,  # /info carries supply; FDV comes from the pool record
             holder_count=_i(holders.get("count")),
@@ -236,8 +250,11 @@ class FixtureSource:
         dist = holders.get("distribution_percentage") or {}
         return TokenInfo(
             address=mint,
-            name=t_attrs.get("name") or i_attrs.get("name"),
-            symbol=t_attrs.get("symbol") or i_attrs.get("symbol"),
+            name=clean_text(t_attrs.get("name") or i_attrs.get("name")),
+            symbol=clean_text(t_attrs.get("symbol") or i_attrs.get("symbol")),
+            is_honeypot=_honeypot(i_attrs.get("is_honeypot")
+                                  if i_attrs.get("is_honeypot") is not None
+                                  else t_attrs.get("is_honeypot")),
             total_supply=_f(t_attrs.get("normalized_total_supply")),
             fdv_usd=_f(t_attrs.get("fdv_usd")),
             holder_count=_i(holders.get("count")),

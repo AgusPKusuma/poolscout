@@ -10,7 +10,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from .models import MintAuthority, PoolData, RuleResult, TokenInfo, TokenReport
+from .models import (MintAuthority, PoolData, RuleResult, TokenInfo,
+                     TokenReport, clean_text)
 
 # --- Thresholds (also documented in README.md) ------------------------------
 LIQ_PASS, LIQ_FLAG = 50_000, 10_000          # reserve_in_usd
@@ -146,6 +147,22 @@ def screen_pool(
             f"pass ≤ {TOP10_PASS:.0f}%, flag ≤ {TOP10_FLAG:.0f}%, fail above",
             token_info.source))
 
+    # 7b — Honeypot flag from token info (hard rule) -----------------------------
+    if token_info is None or token_info.is_honeypot is None:
+        rules.append(RuleResult(
+            "Honeypot", "unavailable", "unknown",
+            "is_honeypot not published / unknown for this token",
+            token_info.source if token_info else "CoinGecko token /info"))
+    elif token_info.is_honeypot:
+        rules.append(RuleResult(
+            "Honeypot", "fail", "is_honeypot = true",
+            "token is flagged as a honeypot (buyable, not sellable) — hard fail",
+            token_info.source, hard=True))
+    else:
+        rules.append(RuleResult(
+            "Honeypot", "pass", "is_honeypot = false",
+            "token is not flagged as a honeypot", token_info.source))
+
     # 8/9 — Solana mint & freeze authority (hard rules, deep check) ---------------
     if mint is None:
         for name in ("Mint authority (Solana)", "Freeze authority (Solana)"):
@@ -180,9 +197,15 @@ def screen_pool(
     hard_fails = [x for x in fails if x.hard]
     flags = [x for x in rules if x.status == "flag"]
 
+    holder = next((x for x in rules
+                   if x.rule.startswith("Holder concentration")), None)
+    holder_measured = holder is not None and holder.status in ("pass", "flag")
+
     if hard_fails or len(fails) >= 2:
         verdict = "AVOID"
-    elif not fails and len(flags) <= 1 and deep_checked:
+    elif not fails and len(flags) <= 1 and deep_checked and holder_measured:
+        # SCOUT needs holder concentration actually measured; unavailable
+        # holder data caps the verdict at WATCH.
         verdict = "SCOUT"
     else:
         verdict = "WATCH"
@@ -201,7 +224,7 @@ def build_memo(report: TokenReport, now: datetime) -> str:
         age_h = (now - p.created_at).total_seconds() / 3600
         age = f", pool age {age_h * 60:.0f}m" if age_h < 1 else f", pool age {age_h:.1f}h"
     lines = [
-        f"{p.base_token_symbol}/{p.quote_token_symbol} — verdict {report.verdict} "
+        f"{clean_text(p.base_token_symbol)}/{clean_text(p.quote_token_symbol)} — verdict {report.verdict} "
         f"(score {report.score}/100). Liquidity {_money(p.reserve_usd)}, "
         f"24h volume {_money(p.volume_h24_usd)}, {p.buys_h24} buys / {p.sells_h24} sells, "
         f"{p.unique_traders_h24} unique traders{age}.",

@@ -10,7 +10,7 @@ import html
 from datetime import datetime
 from typing import Optional
 
-from .models import TokenReport
+from .models import TokenReport, clean_text, escape_markdown
 
 ATTRIBUTION = "Data provided by CoinGecko — https://www.coingecko.com"
 ATTRIBUTION_HTML = ('Data provided by <a href="https://www.coingecko.com" '
@@ -39,7 +39,7 @@ def terminal_brief(reports: list[TokenReport], mode: str, generated_at: datetime
         p = rep.pool
         lines.append("")
         lines.append(f"{_VERDICT_ICON[rep.verdict]} {rep.verdict}  "
-                     f"{p.base_token_symbol}/{p.quote_token_symbol}  "
+                     f"{clean_text(p.base_token_symbol)}/{clean_text(p.quote_token_symbol)}  "
                      f"(score {rep.score}/100)")
         lines.append(f"   {rep.memo}")
         for rule in rep.rules:
@@ -66,7 +66,7 @@ def markdown_report(reports: list[TokenReport], mode: str, generated_at: datetim
     for rep in _sorted(reports):
         p = rep.pool
         lines += [f"## {_VERDICT_ICON[rep.verdict]} {rep.verdict} — "
-                  f"{p.base_token_symbol}/{p.quote_token_symbol} (score {rep.score}/100)",
+                  f"{escape_markdown(p.base_token_symbol)}/{escape_markdown(p.quote_token_symbol)} (score {rep.score}/100)",
                   "", rep.memo, "",
                   "| Rule | Result | Figure | Detail | Source |",
                   "|---|---|---|---|---|"]
@@ -117,7 +117,7 @@ def html_report(reports: list[TokenReport], mode: str, generated_at: datetime,
         p = rep.pool
         parts.append('<section class="card">')
         parts.append(f'<span class="score">{rep.score}/100</span>')
-        parts.append(f'<h2>{e(p.base_token_symbol)}/{e(p.quote_token_symbol)} '
+        parts.append(f'<h2>{e(clean_text(p.base_token_symbol) or chr(63))}/{e(clean_text(p.quote_token_symbol) or chr(63))} '
                      f'<span class="badge {rep.verdict}">{rep.verdict}</span></h2>')
         parts.append(f'<div class="meta">Pool created {e(p.created_at.strftime("%Y-%m-%d %H:%M UTC") if p.created_at else "n/a")} · '
                      f'Liquidity and trading data by CoinGecko</div>')

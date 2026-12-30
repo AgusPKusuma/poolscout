@@ -4,6 +4,25 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
+import re
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
+_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
+_MD_RE = re.compile(r"(?<!\\)([\\`*_{}\[\]()#+\-.!|>])")
+
+
+def clean_text(value) -> Optional[str]:
+    """Strip ANSI escapes, control chars and newlines from untrusted text."""
+    if value is None:
+        return None
+    text = _ANSI_RE.sub("", str(value))
+    text = _CONTROL_RE.sub(" ", text)
+    return " ".join(text.split())
+
+
+def escape_markdown(value) -> str:
+    """clean_text + escape markdown metacharacters."""
+    return _MD_RE.sub(lambda m: "\\" + m.group(1), clean_text(value) or "")
 
 
 @dataclass
@@ -36,6 +55,7 @@ class TokenInfo:
     fdv_usd: Optional[float] = None
     holder_count: Optional[int] = None
     top10_share_pct: Optional[float] = None  # % of supply held by top 10 holders
+    is_honeypot: Optional[bool] = None  # True = cannot sell; None = unknown
     source: str = ""
 
 
